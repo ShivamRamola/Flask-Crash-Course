@@ -1,4 +1,4 @@
-from flask import Flask, request
+from flask import Flask, request, make_response
 
 app = Flask(__name__)
 
@@ -6,6 +6,15 @@ app = Flask(__name__)
 
 def home():
     return "<h1>Hello, World!</h1>"
+
+
+@app.route('/hii', methods=['GET', 'POST'])
+
+def hii():
+    response = make_response()
+    response.status_code = 202
+    response.headers['content-type'] = 'text/plain'
+    return response
 
 @app.route('/hello', methods=['GET', 'POST'])
 
