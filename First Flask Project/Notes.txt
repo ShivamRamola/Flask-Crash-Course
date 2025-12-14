@@ -1,0 +1,4 @@
+Create Virtual Env : "python -m venv .venv"
+Ativate Virtual Env : ".\.venv\Scripts\Activate.ps1"
+Create App.py
+Create requirement.txt File : "pip freeze > requirements.txt"

@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__)
 
@@ -6,6 +6,34 @@ app = Flask(__name__)
 
 def home():
     return "<h1>Hello, World!</h1>"
+
+@app.route('/hello', methods=['GET', 'POST'])
+
+def hello():
+    if request.method == 'POST':
+        return "Hello from a POST request!\n"
+    elif request.method == 'GET':
+        return "Hello from a GET request!\n"
+    else:
+        return "Unsupported HTTP method!\n"
+
+@app.route('/greet/<name>')
+def greet(name):
+    return F"Hello, {name}!"
+
+@app.route('/add/<int:num1>/<int:num2>')
+def add(num1, num2):
+    return f"{num1} + {num2} = {num1 + num2}"
+
+
+@app.route('/handle_url_params')
+def handle_params():
+    if 'greeting' in request.args.keys() and 'name' in request.args.keys():
+        greeting = request.args['greeting']
+        name = request.args.get('name')
+        return f"{greeting}, {name}!"
+    else:
+        return 'Some paramenters are missing!'
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5555, debug=True )  
